@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+.pytest_cache/
+dist/
+*.log
+
+# downloaded or produced by training
+/data/
+/models/

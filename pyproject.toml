@@ -1,0 +1,50 @@
+[project]
+name = "last-eye-standing"
+version = "0.1.0"
+description = "Vision architectures fight for survival, and the losers pass on their DNA and skills."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = ["numpy", "pillow"]
+
+# PyTorch comes in two builds, so pick one: `uv sync --extra cpu` or `uv sync --extra cuda`
+[project.optional-dependencies]
+cpu = ["torch"]
+cuda = ["torch"]
+
+[project.scripts]
+last-eye-standing = "last_eye_standing.train:main"
+
+[project.urls]
+Repository = "https://github.com/fabiannabil1/last-eye-standing"
+
+[dependency-groups]
+dev = ["pytest"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/last_eye_standing"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.uv]
+conflicts = [[{ extra = "cpu" }, { extra = "cuda" }]]
+
+[tool.uv.sources]
+torch = [
+    { index = "pytorch-cpu", extra = "cpu" },
+    { index = "pytorch-cuda", extra = "cuda" },
+]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[[tool.uv.index]]
+name = "pytorch-cuda"
+url = "https://download.pytorch.org/whl/cu126"
+explicit = true
